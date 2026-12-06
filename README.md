@@ -1,16 +1,47 @@
-# React + Vite
+# EV-olution
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Página de apresentação ("EV-olution") em React com um hero de tela cheia: o fundo e a frase de destaque alternam automaticamente e é possível trocar a imagem de fundo por um vídeo.
 
-Currently, two official plugins are available:
+## Funcionalidades
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Navbar com a marca e os itens Início, Explorar, Sobre e Contato (apenas visuais, sem navegação)
+- Hero com três frases em português que alternam a cada 3 segundos, cada uma com uma imagem de fundo
+- Indicadores (pontos) para escolher manualmente a frase e a imagem
+- Botão de play/pause que troca a imagem de fundo por um vídeo em loop (sem som)
 
-## React Compiler
+## Tecnologias
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+- [React](https://react.dev/) 19
+- [Vite](https://vite.dev/) 7 com `@vitejs/plugin-react-swc`
+- ESLint (`eslint-plugin-react-hooks` e `eslint-plugin-react-refresh`)
 
-## Expanding the ESLint configuration
+## Como executar
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O arquivo `.nvmrc` indica Node.js `v22.12.0`.
+
+```bash
+npm install
+npm run dev
+```
+
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Build de produção |
+| `npm run lint` | ESLint |
+| `npm run preview` | Pré-visualização do build |
+
+## Estrutura
+
+```text
+.
+├── index.html
+└── src/
+    ├── App.jsx              # Estado do hero e composição
+    ├── main.jsx
+    ├── assets/              # Imagens, ícones e vídeo de fundo
+    └── Components/
+        ├── Background/      # Imagem ou vídeo de fundo
+        ├── Hero/            # Texto, indicadores e botão de play
+        └── Navbar/
+```
